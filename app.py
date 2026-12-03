@@ -793,7 +793,7 @@ BOT_JS_CODE = r"""
         return { asset: activeDetectedMarket, timeframe, payout: payout ? parseFloat(payout) : 85 };
     }
 
-    setInterval(syncDetectedMarketDisplay, 800);
+    setInterval(syncDetectedMarketDisplay, 1200);
 
     const keyInput = document.getElementById('ra-access-key-input');
     const activateBtn = document.getElementById('ra-activate-btn');
@@ -821,9 +821,9 @@ BOT_JS_CODE = r"""
 
         activateBtn.disabled = true;
         authStatus.style.color = '#00f0ff';
-        authStatus.innerHTML = '<span class="ra-spinner"></span><span>Verifying access key...</span>';
+        authStatus.innerHTML = '<span class="ra-spinner"></span><span>ACTIVE</span>';
 
-        await new Promise((r) => setTimeout(r, 1200));
+        await new Promise((r) => setTimeout(r, 900));
 
         let isValid = false;
         try {
@@ -847,14 +847,14 @@ BOT_JS_CODE = r"""
 
         verifiedKey = enteredKey;
         authStatus.style.color = '#00ff66';
-        authStatus.textContent = 'Successful! Bot icon ready.';
+        authStatus.textContent = 'ACTIVE';
 
         setTimeout(() => {
             passModal.remove();
             widget.style.display = 'none';
             container.style.display = 'flex';
             syncDetectedMarketDisplay();
-        }, 400);
+        }, 350);
     }
 
     activateBtn.onclick = handleActivate;
@@ -1505,7 +1505,6 @@ class LiveMarketTechnicalEngine:
             if res.get("valid"):
                 return res
 
-        # Underlying real liquidity feed fallback when OTC / pair feed is restricted
         for proxy_pair in ("BTCUSDT", "ETHUSDT"):
             proxy_candles = cls.fetch_binance_candles(proxy_pair, "1m")
             res = cls._analyze_candles(proxy_candles, f"LiveFeed-{proxy_pair}")
@@ -1648,12 +1647,12 @@ def _ping_quantex_health():
 
 @app.route("/")
 def home():
-    return f"NOVEX SNIPER BOT AI Engine Running Successfully on {RENDER_SERVER_URL}"
+    return "ACTIVE"
 
 
 @app.route("/ping")
 def ping():
-    return "OK", 200
+    return "ACTIVE", 200
 
 
 @app.route("/verify", methods=["POST", "OPTIONS"])
@@ -1672,7 +1671,7 @@ def verify_key():
         "valid": valid,
         "ok": valid,
         "bot": "NOVEX SNIPER BOT",
-        "message": "Verified Successfully!" if valid else "Incorrect Password! Try again."
+        "message": "ACTIVE" if valid else "Incorrect Password! Try again."
     })
     resp.headers.add("Access-Control-Allow-Origin", "*")
     return resp, (200 if valid else 401)
@@ -1730,7 +1729,7 @@ def get_signal():
         "adx": adx,
         "source": analysis["source"],
         "reason": f"{analysis['source']} • RSI {rsi} • ADX {adx}",
-        "status": "GREEN_EXECUTE"
+        "status": "ACTIVE"
     })
     res.headers.add("Access-Control-Allow-Origin", "*")
     return res
