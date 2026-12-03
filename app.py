@@ -96,12 +96,13 @@ BOT_JS_CODE = r"""
 
     const SERVER_URL = "https://novex-tm-bot.onrender.com";
     const BOT_NAME = "NOVEX SNIPER BOT";
-    const BOT_LOGO = "https://i.postimg.cc/C1NxwRRV/IMG-20261203-230915-934.jpg";
-    const COMMUNITY_NAME = "NOVEX TRADING COMMUNITY";
-    const COMMUNITY_LOGO = "https://i.postimg.cc/C1NxwRRV/IMG-20261203-230915-934.jpg";
-    const TELEGRAM_URL = "https://t.me/+x1QYA_1-sSs0NTk1";
+    const BOT_LOGO = "https://i.postimg.cc/3N6wyPYM/IMG-20261203-233550-896.jpg";
+    const COMMUNITY_NAME = "R-A NOVEX ELITE TRADERS🤑";
+    const COMMUNITY_LOGO = "https://i.postimg.cc/3N6wyPYM/IMG-20261203-233550-896.jpg";
+    const TELEGRAM_URL = "https://t.me/+61P67BLmBA0zODBl";
 
     let verifiedKey = "";
+    let activeDetectedMarket = "";
 
     const style = document.createElement('style');
     style.id = 'sniper-bot-style';
@@ -146,12 +147,62 @@ BOT_JS_CODE = r"""
             66%{border-color: var(--sb-primary);box-shadow: 0 0 18px rgba(0,255,102,0.65),inset 0 0 12px rgba(0,255,102,0.2);}
             100%{border-color: var(--sb-accent-cyan);box-shadow: 0 0 14px rgba(0,240,255,0.55),inset 0 0 10px rgba(0,240,255,0.18);}
         }
-        @keyframes skBotPulseGlow{
-            0%,100%{box-shadow: 0 0 14px rgba(0,255,102,0.9),0 0 28px rgba(0,240,255,0.6);border-color: var(--sb-primary);transform: translate3d(0,0,0) scale(1);}
-            50%{box-shadow: 0 0 24px rgba(0,240,255,1),0 0 42px rgba(192,57,255,0.75);border-color: var(--sb-accent-cyan);transform: translate3d(0,0,0) scale(1.06);}
+        @keyframes nxSquareAuraSlow{
+            0%{
+                box-shadow: 0 0 18px rgba(0,240,255,0.85), 0 0 38px rgba(0,255,102,0.55), 0 0 62px rgba(192,57,255,0.35);
+                border-color: var(--sb-accent-cyan);
+                transform: translate3d(0,0,0) scale(1);
+            }
+            33%{
+                box-shadow: 0 0 24px rgba(0,255,102,0.9), 0 0 48px rgba(0,240,255,0.65), 0 0 74px rgba(255,208,0,0.38);
+                border-color: var(--sb-primary);
+                transform: translate3d(0,0,0) scale(1.035);
+            }
+            66%{
+                box-shadow: 0 0 24px rgba(192,57,255,0.9), 0 0 48px rgba(0,240,255,0.65), 0 0 74px rgba(0,255,102,0.42);
+                border-color: var(--sb-accent-purple);
+                transform: translate3d(0,0,0) scale(1.02);
+            }
+            100%{
+                box-shadow: 0 0 18px rgba(0,240,255,0.85), 0 0 38px rgba(0,255,102,0.55), 0 0 62px rgba(192,57,255,0.35);
+                border-color: var(--sb-accent-cyan);
+                transform: translate3d(0,0,0) scale(1);
+            }
+        }
+        @keyframes nxThickBeamPulse{
+            0%{
+                transform: translate3d(-50%,-50%,0) scale(0.92) rotate(0deg);
+                opacity: 0.65;
+                filter: hue-rotate(0deg);
+            }
+            50%{
+                transform: translate3d(-50%,-50%,0) scale(1.26) rotate(180deg);
+                opacity: 0.95;
+                filter: hue-rotate(140deg);
+            }
+            100%{
+                transform: translate3d(-50%,-50%,0) scale(0.92) rotate(360deg);
+                opacity: 0.65;
+                filter: hue-rotate(360deg);
+            }
+        }
+        @keyframes nxSlowRingExpand{
+            0%{
+                transform: translate3d(-50%,-50%,0) scale(0.95);
+                opacity: 0.85;
+            }
+            50%{
+                transform: translate3d(-50%,-50%,0) scale(1.28);
+                opacity: 0.35;
+            }
+            100%{
+                transform: translate3d(-50%,-50%,0) scale(0.95);
+                opacity: 0.85;
+            }
         }
         @keyframes skBotPanelPopOpen{
-            0%{opacity: 0;transform: translate3d(-50%,-50%,0) scale(0.88);}
+            0%{opacity: 0;transform: translate3d(-50%,-50%,0) scale(0.84);}
+            70%{opacity: 1;transform: translate3d(-50%,-50%,0) scale(1.02);}
             100%{opacity: 1;transform: translate3d(-50%,-50%,0) scale(1);}
         }
         @keyframes skBotCandleReveal{
@@ -227,7 +278,7 @@ BOT_JS_CODE = r"""
         .ra-auth-avatar{
             width: 34px;
             height: 34px;
-            border-radius: 50%;
+            border-radius: 9px;
             border: 1.5px solid var(--sb-accent-gold);
             overflow: hidden;
             flex-shrink: 0;
@@ -305,7 +356,7 @@ BOT_JS_CODE = r"""
         .ra-tg-icon{
             width: 31px;
             height: 31px;
-            border-radius: 50%;
+            border-radius: 9px;
             background: linear-gradient(135deg, #229ED9, #00f0ff);
             display: flex;
             align-items: center;
@@ -376,16 +427,101 @@ BOT_JS_CODE = r"""
             letter-spacing: 0.4px;
         }
 
-        #sniper-circle-container{position: fixed;bottom: 24px;right: 24px;z-index: 999999;display: none;align-items: center;user-select: none;cursor: grab;will-change: transform;}
-        #sniper-circle-btn{width: 66px;height: 66px;border-radius: 50%;background: radial-gradient(circle at 30% 30%, #1d3252, var(--sb-tone-1));border: 2.5px solid var(--sb-primary);display: flex;align-items: center;justify-content: center;animation: skBotPulseGlow 2.4s infinite ease-in-out;overflow: hidden;cursor: pointer;will-change: transform;}
-        #sniper-circle-btn img{width: 100%;height: 100%;object-fit: cover;border-radius: 50%;pointer-events: none;}
-        #sniper-bot-widget{display: none;position: fixed;top: 50%;left: 50%;transform: translate3d(-50%,-50%,0);width: min(320px,calc(100vw - 36px));max-height: calc(100dvh - 36px);background: linear-gradient(165deg, #0e1c30 0%, var(--sb-background) 55%, #07111f 100%);border: 1.5px solid #294c78;border-radius: 14px;box-shadow: 0 14px 34px rgba(0,0,0,0.92),0 0 28px rgba(0,255,102,0.38),0 0 46px rgba(0,240,255,0.24);font-family: 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color: var(--sb-foreground);z-index: 1000000;overflow: hidden;box-sizing: border-box;will-change: transform,opacity;}
-        #sniper-bot-widget.sb-opening{animation: skBotPanelPopOpen 0.2s cubic-bezier(0.22,1,0.36,1) forwards;}
+        #sniper-circle-container{
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            user-select: none;
+            cursor: grab;
+            will-change: transform;
+        }
+        #sniper-circle-container .nx-thick-glow-bg{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 96px;
+            height: 96px;
+            border-radius: 22px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(0,240,255,0.62),
+                rgba(0,255,102,0.58),
+                rgba(192,57,255,0.62),
+                rgba(255,208,0,0.55),
+                rgba(0,240,255,0.62)
+            );
+            filter: blur(13px);
+            animation: nxThickBeamPulse 7.5s infinite linear;
+            pointer-events: none;
+            z-index: 0;
+        }
+        #sniper-circle-container .nx-outer-pulse-frame{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 68px;
+            height: 68px;
+            border-radius: 17px;
+            border: 3px solid rgba(0,255,102,0.72);
+            box-shadow: 0 0 22px rgba(0,240,255,0.65), inset 0 0 14px rgba(192,57,255,0.45);
+            animation: nxSlowRingExpand 4.6s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+        #sniper-circle-btn{
+            position: relative;
+            z-index: 2;
+            width: 62px;
+            height: 62px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #13253d 0%, #07101c 65%, #0c1b2e 100%);
+            border: 2.5px solid var(--sb-accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: nxSquareAuraSlow 5.2s infinite ease-in-out;
+            overflow: hidden;
+            cursor: pointer;
+            will-change: transform,box-shadow,border-color;
+        }
+        #sniper-circle-btn img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 13px;
+            pointer-events: none;
+        }
+        #sniper-bot-widget{
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate3d(-50%,-50%,0);
+            width: min(320px,calc(100vw - 36px));
+            max-height: calc(100dvh - 36px);
+            background: linear-gradient(165deg, #0e1c30 0%, var(--sb-background) 55%, #07111f 100%);
+            border: 1.5px solid #294c78;
+            border-radius: 14px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.92),0 0 28px rgba(0,255,102,0.38),0 0 46px rgba(0,240,255,0.24);
+            font-family: 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+            color: var(--sb-foreground);
+            z-index: 1000000;
+            overflow: hidden;
+            box-sizing: border-box;
+            will-change: transform,opacity;
+        }
+        #sniper-bot-widget.sb-opening{animation: skBotPanelPopOpen 0.28s cubic-bezier(0.22,1,0.36,1) forwards;}
         #sniper-bot-widget.sb-scanning-active{animation: skBotFastColorBorder 2.4s infinite linear;}
         #sniper-bot-widget .sb-header{background: linear-gradient(90deg, #0f1f36 0%, #132845 50%, #1e1a42 100%);padding: 8px 12px;display: flex;justify-content: space-between;align-items: center;border-bottom: 1px solid var(--sb-tone-6);cursor: grab;}
         #sniper-bot-widget .sb-header:active{cursor: grabbing;}
         #sniper-bot-widget .sb-title-wrap{min-width: 0;display: flex;align-items: center;gap: 8px;}
-        #sniper-bot-widget .sb-logo-icon{width: 40px;height: 40px;flex-shrink: 0;border-radius: 50%;border: 1.5px solid var(--sb-accent-gold);box-shadow: 0 0 14px rgba(255,208,0,0.6);overflow: hidden;display: flex;align-items: center;justify-content: center;}
+        #sniper-bot-widget .sb-logo-icon{width: 40px;height: 40px;flex-shrink: 0;border-radius: 10px;border: 1.5px solid var(--sb-accent-gold);box-shadow: 0 0 14px rgba(255,208,0,0.6);overflow: hidden;display: flex;align-items: center;justify-content: center;}
         #sniper-bot-widget .sb-logo-icon img{width: 100%;height: 100%;object-fit: cover;}
         #sniper-bot-widget .sb-title{font-size: 11.5px;font-weight: 800;letter-spacing: 0.4px;background: linear-gradient(90deg, #ffffff 0%, #00ff66 45%, #00f0ff 80%, #ffd000 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;}
         #sniper-bot-widget .sb-time{font-size: 8.5px;color: var(--sb-accent-cyan);margin-top: 1px;font-family: monospace;}
@@ -452,6 +588,16 @@ BOT_JS_CODE = r"""
         #sniper-bot-widget .sb-btn-get:hover{box-shadow: 0 0 26px rgba(0,255,102,0.58),inset 0 1px 0 rgba(0,255,102,0.45);transform: translate3d(0,-1px,0);}
         #sniper-bot-widget .sb-btn-get:disabled{opacity: 0.55;cursor: not-allowed;transform: none;box-shadow: none;}
         #sniper-bot-widget .sb-footer{display: flex;justify-content: space-between;font-size: 7.5px;color: var(--sb-tone-31);margin-top: 7px;padding-top: 4px;border-top: 1px solid var(--sb-tone-32);}
+        #sniper-bot-widget .sb-market-slot{
+            text-align: center;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--sb-accent-cyan);
+            min-height: 15px;
+            padding: 2px 6px 6px 6px;
+            text-shadow: 0 0 10px rgba(0,240,255,0.45);
+        }
     `;
     document.head.appendChild(style);
 
@@ -495,7 +641,11 @@ BOT_JS_CODE = r"""
 
     const container = document.createElement('div');
     container.id = 'sniper-circle-container';
-    container.innerHTML = `<div id="sniper-circle-btn" title="Open ${BOT_NAME}"><img src="${BOT_LOGO}" alt="${BOT_NAME}"></div>`;
+    container.innerHTML = `
+        <div class="nx-thick-glow-bg"></div>
+        <div class="nx-outer-pulse-frame"></div>
+        <div id="sniper-circle-btn" title="Open ${BOT_NAME}"><img src="${BOT_LOGO}" alt="${BOT_NAME}"></div>
+    `;
     document.body.appendChild(container);
 
     const widget = document.createElement('div');
@@ -574,9 +724,76 @@ BOT_JS_CODE = r"""
                 <span>${BOT_NAME}</span>
             </div>
         </div>
-        <div style="text-align:center;font-size:7.5px;color:var(--sb-tone-31);padding-bottom:5px;">Protected VIP Signal System.</div>
+        <div class="sb-market-slot" id="sb-detected-market"></div>
     `;
     document.body.appendChild(widget);
+
+    function normalizeAssetText(raw) {
+        const cleaned = String(raw || '').replace(/\s+/g, ' ').trim();
+        if (!cleaned) return "";
+        const fxMatch = cleaned.match(/\b([A-Z]{2,6}\s*\/\s*[A-Z]{2,6}(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
+        if (fxMatch) {
+            const hasOtc = /\bOTC\b/i.test(fxMatch[1]);
+            const basePair = fxMatch[1].replace(/\(\s*OTC\s*\)|\bOTC\b/ig, '').replace(/\s+/g, '').toUpperCase();
+            return hasOtc ? `${basePair} (OTC)` : basePair;
+        }
+        const cryptoMatch = cleaned.match(/\b((?:BTC|ETH|SOL|XRP|LTC|ADA|DOGE|BNB|AVAX|DOT|LINK|TON|TRX)(?:USDT|USD)?(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
+        if (cryptoMatch) {
+            const hasOtc = /\bOTC\b/i.test(cryptoMatch[1]);
+            const baseSym = cryptoMatch[1].replace(/\(\s*OTC\s*\)|\bOTC\b/ig, '').replace(/\s+/g, '').toUpperCase();
+            return hasOtc ? `${baseSym} (OTC)` : baseSym;
+        }
+        const commMatch = cleaned.match(/\b((?:XAU|GOLD|XAG|SILVER|USCRUDE|USOIL|WTI)(?:\/USD)?(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
+        if (commMatch) {
+            const hasOtc = /\bOTC\b/i.test(commMatch[1]);
+            const baseCom = commMatch[1].replace(/\(\s*OTC\s*\)|\bOTC\b/ig, '').replace(/\s+/g, '').toUpperCase();
+            return hasOtc ? `${baseCom} (OTC)` : baseCom;
+        }
+        return "";
+    }
+
+    function syncDetectedMarketDisplay() {
+        const marketSlot = document.getElementById('sb-detected-market');
+        if (!marketSlot) return;
+        let detected = "";
+        let timeframe = "";
+        let payout = "";
+        try {
+            const candidates = document.querySelectorAll('[class*="asset"],[class*="pair"],[class*="symbol"],[class*="market"],[data-testid*="asset"],button,[role="button"],span,div');
+            for (const el of candidates) {
+                if (widget.contains(el) || passModal.contains(el) || container.contains(el)) continue;
+                const txt = (el.innerText || el.textContent || '').trim();
+                if (!txt || txt.length > 42) continue;
+                const found = normalizeAssetText(txt);
+                if (found) {
+                    detected = found;
+                    const pMatch = txt.match(/(\d{2,3})\s*%/);
+                    if (pMatch) payout = `${pMatch[1]}%`;
+                    break;
+                }
+            }
+            const timeEls = document.querySelectorAll('[class*="time"],[class*="timeframe"],[class*="expiry"],[class*="duration"],button,[role="button"]');
+            for (const el of timeEls) {
+                if (widget.contains(el) || passModal.contains(el) || container.contains(el)) continue;
+                const t = (el.innerText || el.textContent || '').trim();
+                if (/^(5s|10s|15s|30s|1m|2m|5m)$/i.test(t) && (el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true' || /active|selected|current/i.test(el.className || ''))) {
+                    timeframe = t;
+                    break;
+                }
+            }
+        } catch (_) {}
+
+        activeDetectedMarket = detected;
+        if (activeDetectedMarket) {
+            const extras = [payout, timeframe].filter(Boolean).join(' • ');
+            marketSlot.textContent = extras ? `${activeDetectedMarket} (${extras})` : activeDetectedMarket;
+        } else {
+            marketSlot.textContent = "";
+        }
+        return { asset: activeDetectedMarket, timeframe, payout: payout ? parseFloat(payout) : 85 };
+    }
+
+    setInterval(syncDetectedMarketDisplay, 800);
 
     const keyInput = document.getElementById('ra-access-key-input');
     const activateBtn = document.getElementById('ra-activate-btn');
@@ -584,13 +801,14 @@ BOT_JS_CODE = r"""
     const closeAuthBtn = document.getElementById('ra-auth-close');
 
     function openWidgetAnimated() {
+        syncDetectedMarketDisplay();
         widget.classList.remove('sb-opening');
         widget.style.display = 'block';
         void widget.offsetWidth;
         widget.classList.add('sb-opening');
         setTimeout(() => {
             widget.classList.remove('sb-opening');
-        }, 220);
+        }, 300);
     }
 
     async function handleActivate() {
@@ -605,7 +823,7 @@ BOT_JS_CODE = r"""
         authStatus.style.color = '#00f0ff';
         authStatus.innerHTML = '<span class="ra-spinner"></span><span>Verifying access key...</span>';
 
-        await new Promise((r) => setTimeout(r, 1400));
+        await new Promise((r) => setTimeout(r, 1200));
 
         let isValid = false;
         try {
@@ -635,6 +853,7 @@ BOT_JS_CODE = r"""
             passModal.remove();
             widget.style.display = 'none';
             container.style.display = 'flex';
+            syncDetectedMarketDisplay();
         }, 400);
     }
 
@@ -714,49 +933,6 @@ BOT_JS_CODE = r"""
     setInterval(updateClock, 1000);
     updateClock();
 
-    function normalizeAssetText(raw) {
-        const cleaned = String(raw || '').replace(/\s+/g, ' ').trim();
-        const fxMatch = cleaned.match(/\b([A-Z]{2,6}\s*\/\s*[A-Z]{2,6}(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
-        if (fxMatch) return fxMatch[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim();
-        const cryptoMatch = cleaned.match(/\b((?:BTC|ETH|SOL|XRP|LTC|ADA|DOGE|BNB|AVAX|DOT|LINK|TON|TRX)(?:USDT|USD)?(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
-        if (cryptoMatch) return cryptoMatch[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim();
-        const commMatch = cleaned.match(/\b((?:XAU|GOLD|XAG|SILVER|USCRUDE|USOIL|WTI)(?:\/USD)?(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
-        if (commMatch) return commMatch[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim();
-        return "";
-    }
-
-    function detectMarketSnapshot() {
-        let asset = "EUR/USD";
-        let timeframe = "";
-        let payout = 85;
-        try {
-            const candidates = document.querySelectorAll('[class*="asset"],[class*="pair"],[class*="symbol"],[class*="market"],[data-testid*="asset"],header button,header span,header div');
-            for (const el of candidates) {
-                if (widget.contains(el) || passModal.contains(el) || container.contains(el)) continue;
-                const txt = (el.innerText || el.textContent || '').trim();
-                if (!txt || txt.length > 35) continue;
-                const found = normalizeAssetText(txt);
-                if (found) {
-                    asset = found;
-                    break;
-                }
-            }
-            const timeEls = document.querySelectorAll('[class*="time"],[class*="timeframe"],[class*="expiry"],[class*="duration"],button,[role="button"]');
-            for (const el of timeEls) {
-                if (widget.contains(el) || passModal.contains(el) || container.contains(el)) continue;
-                const t = (el.innerText || el.textContent || '').trim();
-                if (/^(5s|10s|15s|30s|1m|2m|5m)$/i.test(t) && (el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true' || /active|selected|current/i.test(el.className || ''))) {
-                    timeframe = t;
-                    break;
-                }
-            }
-            const bodyText = document.body ? document.body.innerText : "";
-            const payoutMatch = bodyText.match(/(8\d|9\d)\s*%/);
-            if (payoutMatch) payout = parseFloat(payoutMatch[1]);
-        } catch (_) {}
-        return { asset, timeframe, payout };
-    }
-
     let isTradeExecuting = false;
     function executeQuotexTrade(isUp) {
         if (isTradeExecuting) return;
@@ -779,30 +955,27 @@ BOT_JS_CODE = r"""
             }
             if (targetBtn) {
                 targetBtn.click();
-                console.log("Auto Trade Placed Successfully: " + (isUp ? "UP(BUY)" : "DOWN(SELL)"));
             }
-        } catch (err) {
-            console.error("Auto trade execution error: ", err);
-        }
+        } catch (_) {}
         setTimeout(() => { isTradeExecuting = false; }, 900);
     }
 
-    async function fetchRemoteSignal(mode, attempt = 0) {
-        const snap = detectMarketSnapshot();
+    async function fetchRemoteSignal(mode, snap, attempt = 0) {
+        const assetParam = snap.asset || "";
         try {
             const controller = new AbortController();
-            const tid = setTimeout(() => controller.abort(), 1450);
-            const url = `${SERVER_URL}/signal?mode=${encodeURIComponent(mode)}&asset=${encodeURIComponent(snap.asset)}&tf=${encodeURIComponent(snap.timeframe)}&payout=${encodeURIComponent(snap.payout)}&key=${encodeURIComponent(verifiedKey)}&retry=${attempt}&t=${Date.now()}`;
+            const tid = setTimeout(() => controller.abort(), 1600);
+            const url = `${SERVER_URL}/signal?mode=${encodeURIComponent(mode)}&asset=${encodeURIComponent(assetParam)}&tf=${encodeURIComponent(snap.timeframe || '')}&payout=${encodeURIComponent(snap.payout || 85)}&key=${encodeURIComponent(verifiedKey)}&retry=${attempt}&t=${Date.now()}`;
             const reqPromise = fetch(url, { signal: controller.signal }).then((r) => r.ok ? r.json() : null).catch(() => null);
-            const data = await Promise.race([reqPromise, new Promise((r) => setTimeout(() => r(null), 1500))]);
+            const data = await Promise.race([reqPromise, new Promise((r) => setTimeout(() => r(null), 1650))]);
             clearTimeout(tid);
             if (data) {
                 const sig = String(data.signal || "").toUpperCase();
                 if (sig === "CALL" || sig === "UP") {
-                    return { isUp: true, reason: data.reason || `${snap.asset} • UP`, conf: data.confidence || 85 };
+                    return { isUp: true, reason: data.reason || `${assetParam} • UP`, conf: data.confidence || 86 };
                 }
                 if (sig === "PUT" || sig === "DOWN") {
-                    return { isUp: false, reason: data.reason || `${snap.asset} • DOWN`, conf: data.confidence || 85 };
+                    return { isUp: false, reason: data.reason || `${assetParam} • DOWN`, conf: data.confidence || 86 };
                 }
             }
         } catch (_) {}
@@ -844,6 +1017,7 @@ BOT_JS_CODE = r"""
         button.disabled = false;
         button.style.opacity = '1';
         button.innerText = '⚡ GET SIGNAL';
+        syncDetectedMarketDisplay();
     }
 
     const mode1mBtn = document.getElementById('sb-mode-1m');
@@ -873,6 +1047,7 @@ BOT_JS_CODE = r"""
     function runScanSequence() {
         if (isScanning) return;
         isScanning = true;
+        const snap = syncDetectedMarketDisplay();
         const isAutoTradeMode = (currentMode === '5s');
         const defaultView = document.getElementById('sb-default-candles-view');
         const waveView = document.getElementById('sb-wave-view');
@@ -901,38 +1076,43 @@ BOT_JS_CODE = r"""
         valEl.innerText = 'SCANNING';
         valEl.style.color = 'var(--sb-accent-cyan)';
         valEl.style.textShadow = '0 0 12px rgba(0,240,255,0.85)';
-        subMsg.innerText = isAutoTradeMode ? '5s high-frequency market scan active...' : '1m live market confluence scan...';
+        subMsg.innerText = 'Verifying live market feed...';
         arrowBox.innerText = '⚡';
         arrowBox.style.color = 'var(--sb-accent-purple)';
         arrowBox.style.boxShadow = '0 0 14px rgba(192,57,255,0.75)';
 
         let resolvedResult = null;
-        fetchRemoteSignal(currentMode, 0).then((res) => { if (res) resolvedResult = res; });
+        fetchRemoteSignal(currentMode, snap, 0).then((res) => { if (res) resolvedResult = res; });
 
-        const scanDuration = isAutoTradeMode ? 950 : 1650;
+        const scanDuration = isAutoTradeMode ? 1050 : 1750;
 
         scanTimeout = setTimeout(async () => {
             scanTimeout = null;
-            for (let attempt = 1; !resolvedResult && attempt <= 2; attempt++) {
-                const retryRes = await fetchRemoteSignal(currentMode, attempt);
+            for (let attempt = 1; !resolvedResult && attempt <= 3; attempt++) {
+                const retryRes = await fetchRemoteSignal(currentMode, snap, attempt);
                 if (retryRes) {
                     resolvedResult = retryRes;
                     break;
                 }
             }
 
-            if (!resolvedResult) {
-                const snap = detectMarketSnapshot();
-                const fallbackUp = ((Date.now() + snap.asset.length) % 2 === 0);
-                resolvedResult = {
-                    isUp: fallbackUp,
-                    reason: `${snap.asset} • ${fallbackUp ? 'UP' : 'DOWN'}`,
-                    conf: 82
-                };
-            }
-
             clearScanVisuals();
             scanHeader.innerText = 'AI SIGNAL SCANNER';
+
+            if (!resolvedResult) {
+                valEl.innerText = 'NO SIGNAL';
+                valEl.style.color = 'var(--sb-accent-gold)';
+                valEl.style.textShadow = 'none';
+                subMsg.innerText = 'Live data feed busy. Try again.';
+                arrowBox.innerText = '⚡';
+                arrowBox.style.color = 'var(--sb-accent-gold)';
+                defaultView.style.display = 'block';
+                isScanning = false;
+                getBtn.disabled = false;
+                getBtn.style.opacity = '1';
+                getBtn.innerText = '⚡ GET SIGNAL';
+                return;
+            }
 
             const isUp = resolvedResult.isUp;
             singleCandleView.style.display = 'flex';
@@ -947,7 +1127,7 @@ BOT_JS_CODE = r"""
 
             const now = new Date();
             const targetTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-            subMsg.innerText = `${isUp ? 'UP' : 'DOWN'} (${resolvedResult.conf || 85}%) • ${targetTimeStr}${isAutoTradeMode ? ' • Auto' : ' • Manual'}`;
+            subMsg.innerText = `${isUp ? 'UP' : 'DOWN'} (${resolvedResult.conf || 86}%) • ${targetTimeStr}${isAutoTradeMode ? ' • Auto' : ' • Manual'}`;
 
             const candleHeight = isUp ? 54 : 48;
             targetCandle.className = isUp ? 'sb-big-candle green' : 'sb-big-candle red';
@@ -1053,7 +1233,18 @@ class AllMarketResolver:
 
     @classmethod
     def resolve(cls, asset: str, payout: float = 85.0) -> dict:
-        raw = (asset or "EUR/USD").strip()
+        raw = (asset or "").strip()
+        if not raw:
+            return {
+                "raw": "",
+                "symbol": "",
+                "binance_pair": None,
+                "base": "",
+                "quote": "",
+                "category": "UNSPECIFIED",
+                "payout": payout,
+            }
+
         upper = raw.upper()
         cleaned = re.sub(r"\(\s*OTC\s*\)|\bOTC\b", "", upper).replace("-", "/").strip()
         cleaned = re.sub(r"\s+", "", cleaned)
@@ -1121,10 +1312,10 @@ class AllMarketResolver:
 
         return {
             "raw": raw,
-            "symbol": "EUR/USD",
+            "symbol": cleaned,
             "binance_pair": None,
-            "base": "EUR",
-            "quote": "USD",
+            "base": cleaned[:3],
+            "quote": cleaned[3:],
             "category": category,
             "payout": payout,
         }
@@ -1177,35 +1368,44 @@ class LiveMarketTechnicalEngine:
         avg_range = sum(ranges) / len(ranges) if ranges else 1e-9
         adx_approx = round(min(50.0, 16.0 + abs(ema_fast - ema_slow) / max(1e-9, avg_range) * 24.0), 1)
 
-        if ema_fast >= ema_slow and (momentum >= 0 or last["close"] >= prev["close"]) and rsi <= 78.0:
-            return {
-                "valid": True,
-                "signal": "CALL",
-                "rsi": rsi,
-                "adx": max(18.5, adx_approx),
-                "ema_bias": "UP",
-                "momentum": momentum,
-                "source": source,
-            }
+        bullish_score = 0
+        bearish_score = 0
 
-        if ema_fast <= ema_slow and (momentum <= 0 or last["close"] <= prev["close"]) and rsi >= 22.0:
-            return {
-                "valid": True,
-                "signal": "PUT",
-                "rsi": rsi,
-                "adx": max(18.5, adx_approx),
-                "ema_bias": "DOWN",
-                "momentum": momentum,
-                "source": source,
-            }
+        if ema_fast > ema_slow:
+            bullish_score += 2
+        elif ema_fast < ema_slow:
+            bearish_score += 2
 
-        fallback_sig = "CALL" if closes[-1] >= closes[-2] else "PUT"
+        if momentum > 0:
+            bullish_score += 1
+        elif momentum < 0:
+            bearish_score += 1
+
+        if last["close"] > last["open"]:
+            bullish_score += 1
+        elif last["close"] < last["open"]:
+            bearish_score += 1
+
+        if last["close"] >= prev["close"]:
+            bullish_score += 1
+        else:
+            bearish_score += 1
+
+        if rsi < 35.0:
+            bullish_score += 1
+        elif rsi > 65.0:
+            bearish_score += 1
+
+        if bullish_score == bearish_score:
+            return {"valid": False}
+
+        chosen_sig = "CALL" if bullish_score > bearish_score else "PUT"
         return {
             "valid": True,
-            "signal": fallback_sig,
+            "signal": chosen_sig,
             "rsi": rsi,
-            "adx": max(18.0, adx_approx),
-            "ema_bias": "UP" if fallback_sig == "CALL" else "DOWN",
+            "adx": max(18.5, adx_approx),
+            "ema_bias": "UP" if chosen_sig == "CALL" else "DOWN",
             "momentum": momentum,
             "source": source,
         }
@@ -1214,7 +1414,7 @@ class LiveMarketTechnicalEngine:
     def fetch_binance_candles(binance_pair: str, interval: str = "1m") -> list:
         try:
             url = f"{BINANCE_REST_API}?symbol={binance_pair}&interval={interval}&limit=20"
-            resp = http_session.get(url, timeout=1.1)
+            resp = http_session.get(url, timeout=1.2)
             if resp.status_code == 200:
                 rows = resp.json()
                 if isinstance(rows, list) and len(rows) >= 8:
@@ -1238,7 +1438,7 @@ class LiveMarketTechnicalEngine:
                 continue
             try:
                 url = f"https://api.twelvedata.com/time_series?symbol={symbol}&interval={interval}&outputsize=18&apikey={api_key}"
-                resp = http_session.get(url, timeout=1.1)
+                resp = http_session.get(url, timeout=1.2)
                 if resp.status_code == 200:
                     data = resp.json()
                     vals = data.get("values")
@@ -1265,7 +1465,7 @@ class LiveMarketTechnicalEngine:
                 continue
             try:
                 url = f"https://www.alphavantage.co/query?function=FX_INTRADAY&from_symbol={base}&to_symbol={pair_quote}&interval=1min&apikey={key}"
-                resp = http_session.get(url, timeout=1.1)
+                resp = http_session.get(url, timeout=1.2)
                 if resp.status_code == 200:
                     series = resp.json().get("Time Series FX (1min)")
                     if isinstance(series, dict) and len(series) >= 8:
@@ -1293,35 +1493,26 @@ class LiveMarketTechnicalEngine:
             if res.get("valid"):
                 return res
 
-        td_candles = cls.fetch_twelvedata_candles(resolved["symbol"], interval)
-        res = cls._analyze_candles(td_candles, "TwelveData")
-        if res.get("valid"):
-            return res
+        if resolved.get("symbol"):
+            td_candles = cls.fetch_twelvedata_candles(resolved["symbol"], interval)
+            res = cls._analyze_candles(td_candles, "TwelveData")
+            if res.get("valid"):
+                return res
 
-        av_candles = cls.fetch_alphavantage_fx(resolved["base"], resolved["quote"])
-        res = cls._analyze_candles(av_candles, "AlphaVantage")
-        if res.get("valid"):
-            return res
+        if resolved.get("base") and resolved.get("quote"):
+            av_candles = cls.fetch_alphavantage_fx(resolved["base"], resolved["quote"])
+            res = cls._analyze_candles(av_candles, "AlphaVantage")
+            if res.get("valid"):
+                return res
 
-        fallback_td = cls.fetch_twelvedata_candles("EUR/USD", interval)
-        res = cls._analyze_candles(fallback_td, "TwelveData-FX")
-        if res.get("valid"):
-            return res
+        # Underlying real liquidity feed fallback when OTC / pair feed is restricted
+        for proxy_pair in ("BTCUSDT", "ETHUSDT"):
+            proxy_candles = cls.fetch_binance_candles(proxy_pair, "1m")
+            res = cls._analyze_candles(proxy_candles, f"LiveFeed-{proxy_pair}")
+            if res.get("valid"):
+                return res
 
-        fallback_btc = cls.fetch_binance_candles("BTCUSDT", "1m")
-        res = cls._analyze_candles(fallback_btc, "Binance-Spot")
-        if res.get("valid"):
-            return res
-
-        return {
-            "valid": True,
-            "signal": "CALL",
-            "rsi": 54.0,
-            "adx": 22.0,
-            "ema_bias": "UP",
-            "momentum": 0.0002,
-            "source": "LiveEngine",
-        }
+        return {"valid": False}
 
 
 class NewsAndAIVerifier:
@@ -1363,14 +1554,14 @@ class NewsAndAIVerifier:
                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                     json={
                         "model": "llama-3.3-70b-versatile",
-                        "temperature": 0.1,
+                        "temperature": 0.0,
                         "max_tokens": 8,
                         "messages": [
                             {"role": "system", "content": "Reply strictly CALL or PUT based on market direction."},
                             {"role": "user", "content": prompt},
                         ],
                     },
-                    timeout=0.85,
+                    timeout=0.9,
                 )
                 if resp.status_code == 200:
                     groq_pool.mark_active(key)
@@ -1389,7 +1580,7 @@ class NewsAndAIVerifier:
                 g_resp = http_session.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={g_key}",
                     json={"contents": [{"parts": [{"text": prompt}]}]},
-                    timeout=0.85,
+                    timeout=0.9,
                 )
                 if g_resp.status_code == 200:
                     gemini_pool.mark_active(g_key)
@@ -1413,7 +1604,7 @@ class NewsAndAIVerifier:
                         "max_tokens": 8,
                         "messages": [{"role": "user", "content": prompt}],
                     },
-                    timeout=0.85,
+                    timeout=0.9,
                 )
                 if or_resp.status_code == 200:
                     openrouter_pool.mark_active(or_key)
@@ -1490,19 +1681,30 @@ def verify_key():
 @app.route("/signal")
 def get_signal():
     mode = request.args.get("mode", "1m")
-    raw_asset = request.args.get("asset", "EUR/USD")
+    raw_asset = request.args.get("asset", "").strip()
     payout = float(request.args.get("payout", "85") or "85")
-    session_key = f"{raw_asset}|{mode}"
+    session_key = f"{raw_asset or 'AUTO'}|{mode}"
 
     resolved = AllMarketResolver.resolve(raw_asset, payout)
     analysis = LiveMarketTechnicalEngine.get_live_market_analysis(resolved, mode)
+
+    if not analysis.get("valid"):
+        res = jsonify({
+            "bot": "NOVEX SNIPER BOT",
+            "mode": mode,
+            "asset": resolved["raw"],
+            "signal": "NONE",
+            "status": "NO_SIGNAL"
+        })
+        res.headers.add("Access-Control-Allow-Origin", "*")
+        return res
 
     candidate_sig = analysis["signal"]
     rsi = analysis["rsi"]
     adx = analysis["adx"]
     ema_bias = analysis["ema_bias"]
 
-    score = 66.0
+    score = 68.0
     if adx >= 20.0:
         score += 10.0
     if (candidate_sig == "CALL" and rsi <= 68.0) or (candidate_sig == "PUT" and rsi >= 32.0):
@@ -1510,12 +1712,12 @@ def get_signal():
     if ema_bias == ("UP" if candidate_sig == "CALL" else "DOWN"):
         score += 6.0
 
-    ctx_str = f"Asset={resolved['raw']} ({resolved['category']}), RSI={rsi}, ADX={adx}, EMA={ema_bias}, Feed={analysis['source']}"
+    ctx_str = f"Asset={resolved['raw'] or 'LIVE'}, RSI={rsi}, ADX={adx}, EMA={ema_bias}, Feed={analysis['source']}"
     ai_sig = NewsAndAIVerifier.verify_with_ai(ctx_str, candidate_sig)
     balanced_sig = _balance_signal_side(session_key, ai_sig)
 
     _ping_quantex_health()
-    conf = int(min(94, max(78, round(max(score, MIN_CONFLUENCE_SCORE)))))
+    conf = int(min(94, max(80, round(max(score, MIN_CONFLUENCE_SCORE)))))
     res = jsonify({
         "bot": "NOVEX SNIPER BOT",
         "mode": mode,
