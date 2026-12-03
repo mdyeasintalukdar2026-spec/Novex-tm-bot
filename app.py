@@ -96,6 +96,7 @@ BOT_JS_CODE = r"""
 
     const SERVER_URL = "https://novex-tm-bot.onrender.com";
     const BOT_NAME = "NOVEX SNIPER BOT";
+    const TOP_PROFILE_LOGO = "https://i.postimg.cc/3N6wyPYM/IMG-20261203-233550-896.jpg";
     const BOT_LOGO = "https://i.postimg.cc/3N6wyPYM/IMG-20261203-233550-896.jpg";
     const COMMUNITY_NAME = "R-A NOVEX ELITE TRADERS🤑";
     const COMMUNITY_LOGO = "https://i.postimg.cc/3N6wyPYM/IMG-20261203-233550-896.jpg";
@@ -606,7 +607,7 @@ BOT_JS_CODE = r"""
     passModal.innerHTML = `
         <div class="ra-auth-top">
             <div class="ra-auth-brand">
-                <div class="ra-auth-avatar"><img src="${BOT_LOGO}" alt="${BOT_NAME}"></div>
+                <div class="ra-auth-avatar"><img src="${TOP_PROFILE_LOGO}" alt="${BOT_NAME}"></div>
                 <div>
                     <div class="ra-auth-title">${BOT_NAME}</div>
                     <div class="ra-auth-sub">SECURE LOGIN</div>
@@ -616,7 +617,7 @@ BOT_JS_CODE = r"""
         </div>
 
         <div class="ra-vip-card">
-            <div class="ra-vip-logo"><img src="${COMMUNITY_LOGO}" alt="${COMMUNITY_NAME}"></div>
+            <div class="ra-vip-logo"><img src="${TOP_PROFILE_LOGO}" alt="${BOT_NAME}"></div>
             <div>
                 <div class="ra-vip-title">Official VIP Access</div>
                 <div class="ra-vip-desc">Join Telegram for updates &amp; keys.</div>
@@ -624,7 +625,7 @@ BOT_JS_CODE = r"""
         </div>
 
         <a class="ra-tg-card" href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">
-            <div class="ra-tg-icon">✈</div>
+            <div class="ra-tg-icon"><img src="${COMMUNITY_LOGO}" alt="${COMMUNITY_NAME}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>
             <div>
                 <div class="ra-tg-title">${COMMUNITY_NAME}</div>
                 <div class="ra-tg-sub">Click to Join Telegram</div>
@@ -754,12 +755,12 @@ BOT_JS_CODE = r"""
 
     function syncDetectedMarketDisplay() {
         const marketSlot = document.getElementById('sb-detected-market');
-        if (!marketSlot) return;
+        if (!marketSlot) return { asset: activeDetectedMarket, timeframe: "", payout: 85 };
         let detected = "";
         let timeframe = "";
         let payout = "";
         try {
-            const candidates = document.querySelectorAll('[class*="asset"],[class*="pair"],[class*="symbol"],[class*="market"],[data-testid*="asset"],button,[role="button"],span,div');
+            const candidates = document.querySelectorAll('[class*="asset"],[class*="pair"],[class*="symbol"],[class*="market"],button,[role="button"],span,div');
             for (const el of candidates) {
                 if (widget.contains(el) || passModal.contains(el) || container.contains(el)) continue;
                 const txt = (el.innerText || el.textContent || '').trim();
@@ -772,7 +773,7 @@ BOT_JS_CODE = r"""
                     break;
                 }
             }
-            const timeEls = document.querySelectorAll('[class*="time"],[class*="timeframe"],[class*="expiry"],[class*="duration"],button,[role="button"]');
+            const timeEls = document.querySelectorAll('[class*="time"],[class*="timeframe"],[class*="expiry"],button,[role="button"]');
             for (const el of timeEls) {
                 if (widget.contains(el) || passModal.contains(el) || container.contains(el)) continue;
                 const t = (el.innerText || el.textContent || '').trim();
@@ -793,7 +794,7 @@ BOT_JS_CODE = r"""
         return { asset: activeDetectedMarket, timeframe, payout: payout ? parseFloat(payout) : 85 };
     }
 
-    setInterval(syncDetectedMarketDisplay, 1200);
+    setInterval(syncDetectedMarketDisplay, 1400);
 
     const keyInput = document.getElementById('ra-access-key-input');
     const activateBtn = document.getElementById('ra-activate-btn');
@@ -823,7 +824,7 @@ BOT_JS_CODE = r"""
         authStatus.style.color = '#00f0ff';
         authStatus.innerHTML = '<span class="ra-spinner"></span><span>ACTIVE</span>';
 
-        await new Promise((r) => setTimeout(r, 900));
+        await new Promise((r) => setTimeout(r, 850));
 
         let isValid = false;
         try {
@@ -854,7 +855,7 @@ BOT_JS_CODE = r"""
             widget.style.display = 'none';
             container.style.display = 'flex';
             syncDetectedMarketDisplay();
-        }, 350);
+        }, 300);
     }
 
     activateBtn.onclick = handleActivate;
